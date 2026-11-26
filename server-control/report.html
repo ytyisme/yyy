@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上报问题</title>
+  <meta name="theme-color" content="#101816">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/report.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> ISSUE REPORT</div>
+    <section class="card" aria-labelledby="report-title">
+      <div class="eyebrow">服务器问题</div>
+      <h1 id="report-title">上报问题</h1>
+      <p class="description">启动或使用游戏服务器时遇到问题，可以写在这里。提交后会进入问题中心，管理员回复后，你可以在本页“我的问题”里看到解决方法。</p>
+      <div id="pending-box" hidden>
+        <p>以下内容只保存在这台浏览器里，还没有送到问题中心。</p>
+        <ul id="pending-list" class="issue-list"></ul>
+        <button type="button" id="retry-pending" class="secondary">重新提交未发送的问题</button>
+      </div>
+      <p id="notice-banner" class="description" hidden>你有未读的回复或解决方法。</p>
+      <form id="report-form">
+        <label for="title">标题</label>
+        <input id="title" name="title" maxlength="80" required placeholder="简要说明发生了什么">
+        <label for="description">说明</label>
+        <textarea id="description" name="description" maxlength="4000" rows="5" required placeholder="请描述你做了什么，以及出现了什么情况"></textarea>
+        <label for="error-text">错误信息（可选）</label>
+        <textarea id="error-text" name="error_text" maxlength="4000" rows="3" placeholder="可以粘贴你看到的报错"></textarea>
+        <label for="page">页面或位置（可选）</label>
+        <input id="page" name="page" maxlength="200" placeholder="例如：服务器开关、游戏主页">
+        <label for="status-text">当时状态（可选）</label>
+        <input id="status-text" name="status_text" maxlength="200" placeholder="例如：点击启动后失败">
+        <div class="diag-box">
+          <label><input type="checkbox" id="include-diagnostics"> 同时提交下面这些你看得见的最少诊断信息（不会自动上传日志、配置或密钥）</label>
+          <p id="diagnostics-preview" class="muted"></p>
+        </div>
+        <p id="report-message" class="error" role="alert"></p>
+        <button type="submit" id="report-button">提交问题</button>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="mine-title">
+      <div class="eyebrow">本浏览器</div>
+      <h1 id="mine-title">我的问题 <span id="unread-count" class="unread-badge" hidden></span></h1>
+      <p class="description">只显示这台浏览器提交的问题，看不到其他人的记录。</p>
+      <ul id="mine-list" class="issue-list"></ul>
+      <div id="issue-detail" class="issue-detail" hidden>
+        <button type="button" id="back-to-list" class="secondary">返回列表</button>
+        <h2 id="detail-title"></h2>
+        <p id="detail-meta" class="muted"></p>
+        <p id="detail-body"></p>
+        <div id="detail-replies"></div>
+        <button type="button" id="mark-read" class="secondary" hidden>标为已读</button>
+      </div>
+    </section>
+    <p class="footer"><a href="/">返回服务器开关</a> · <a href="/issues.html">问题中心</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--ink:#eef3ff;--muted:#9aa6bf;--lava:#c4452d;--accent:#6cb6ff;--lv9-music-left:max(12px,env(safe-area-inset-left) + 8px);--lv9-music-width:7.25rem;--lv9-dock-left:max(14px,env(safe-area-inset-left) + 14px);--lv9-dock-right:max(14px,env(safe-area-inset-right) + 14px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;overflow:hidden;background:#0b1220;color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{color:inherit}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) var(--lv9-dock-right) 8px var(--lv9-dock-left);flex:none;z-index:20;background:linear-gradient(#0b1220,#0b1220f0);-webkit-app-region:no-drag;app-region:no-drag;pointer-events:auto}
+header a{border-radius:999px;background:#1c2436;color:var(--ink);padding:10px 14px;box-shadow:0 8px 18px #0008;-webkit-app-region:no-drag;app-region:no-drag;pointer-events:auto;position:relative;z-index:2;text-decoration:none;font-weight:700}
+header div{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+header b{font-size:12px;letter-spacing:.16em}
+header span{font-size:15px;font-weight:800}
+.header-spacer{width:4.5rem;flex:none}
+#stage{position:relative;flex:1;min-height:240px;overflow:hidden;z-index:0;isolation:isolate}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.hud{position:absolute;top:8px;left:8px;right:8px;z-index:5;pointer-events:none;max-width:min(560px,calc(100% - 16px));margin:0 auto;background:#101827ee;border-radius:14px;padding:8px 12px;box-shadow:0 8px 18px #0006}
+.hud p{margin:0;font-size:13px;line-height:1.5;font-weight:700}
+.hud #hint{margin-top:4px}
+.hud #net-text,.hud #coins-text,.hud #bag-text{color:var(--muted);font-size:12px;font-weight:650}
+.subtitle{position:absolute;left:16px;right:16px;bottom:28%;z-index:10060;text-align:center;margin:0;padding:10px 16px;border-radius:14px;background:#0d1526f0;font-size:20px;font-weight:800;pointer-events:none}
+.subtitle[hidden],.choice[hidden],.shop-panel[hidden],.overlay[hidden],#intro-error[hidden]{display:none}
+.choice{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);z-index:10060;isolation:isolate;display:flex;gap:14px;pointer-events:auto;-webkit-app-region:no-drag;app-region:no-drag}
+.choice button{min-width:132px;min-height:52px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:18px;box-shadow:0 10px 24px #0008;touch-action:manipulation}
+#accept{background:#3d8dff;color:#fff}
+#refuse{background:#edf2ff;color:#1b2436}
+.choice button:disabled{opacity:.55;cursor:default}
+.shop-panel{position:absolute;right:8px;bottom:max(110px,env(safe-area-inset-bottom) + 90px);z-index:8;width:min(240px,52vw);background:#121a2af0;border-radius:16px;padding:10px;box-shadow:0 8px 18px #0007;pointer-events:auto}
+.shop-panel p{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700}
+.shop-item{display:block;width:100%;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:#243044;color:#fff;text-align:left;font-weight:700}
+.joystick{position:absolute;left:max(16px,env(safe-area-inset-left) + 10px);bottom:max(18px,env(safe-area-inset-bottom) + 14px);width:112px;height:112px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff33;z-index:9;touch-action:none}
+.joystick-knob{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:#e8eefc;transform:translate(-50%,-50%);box-shadow:0 6px 16px #0006;pointer-events:none}
+.overlay{position:fixed;inset:0;z-index:10050;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#09111c88,#1a0d0eaa);overflow:hidden;pointer-events:auto;-webkit-app-region:no-drag;app-region:no-drag}
+.card{width:min(560px,100%);max-height:100%;min-height:0;overflow:hidden;background:#f7f4ee;color:#1b2436;border-radius:24px;padding:22px 20px 10px;box-shadow:0 24px 70px #0006;display:flex;flex-direction:column}
+.card-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.card h1,.card h2{margin:4px 0 8px;font-size:28px;line-height:1.2}
+.card p{margin:0 0 10px;font-size:14px;line-height:1.65;color:#4a3a2c}
+.eyebrow{letter-spacing:.14em;font-size:11px;color:#8a6a4a}
+.card-actions{flex:none;position:relative;z-index:1;padding-top:8px;padding-bottom:8px}
+.card a{display:inline-block;font-size:13px;color:#4a3218;font-weight:700;padding:8px 4px}
+button#start,button#again{display:block;width:100%;margin:8px 0 12px;min-height:48px;padding:12px 16px;border-radius:999px;background:#c4452d;color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 18px #c4452d33;touch-action:manipulation}
+#intro-error{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fde8e4;color:#8a2416;font-size:14px;line-height:1.5}
+.build-stamp{margin:8px 0 0;font-size:11px;color:#8a6a4a}
+#game-theme-music.theme-music{left:var(--lv9-music-left);bottom:max(12px,env(safe-area-inset-bottom) + 8px)}
+body:has(.overlay:not([hidden])) #game-theme-music,
+body.escape-overlay-open #game-theme-music,
+body.escape-choosing #game-theme-music{visibility:hidden;pointer-events:none}
+@media(max-width:720px){header span{font-size:14px}.card h1,.card h2{font-size:24px}.choice button{min-width:120px;font-size:16px}}
+@media(orientation:landscape) and (max-height:500px){
+  header{padding-top:calc(16px + env(safe-area-inset-top))}
+  .card h1,.card h2{font-size:22px}
+  .hud{padding:6px 10px}
+  .joystick{width:96px;height:96px}
+}
+@media(display-mode:standalone),(display-mode:fullscreen){header{padding-top:calc(36px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* escape-20261120b */

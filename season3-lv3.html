@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第三季第3关 · 给盲人洗澡</title>
-  <link rel="stylesheet" href="season3-lv3.css?v=bath1">
+  <link rel="stylesheet" href="season3-lv3.css?v=bath2">
 
 <!-- Installable game application -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -36,8 +36,11 @@
         </div>
       </div>
       <div class="bath-room" id="bath-room" hidden>
-        <div class="bath-topbar"><strong id="guest-name">照护对象</strong><span id="progress" role="status">0 / 4</span></div>
+        <div class="bath-topbar"><strong id="guest-name">照护对象</strong><span id="guest-count">顾客 1 / 5</span><span id="progress" role="status">0 / 4</span><span id="earnings">本局获得 0 岩浆币</span></div>
         <div class="bath-scene">
+          <canvas id="guest-canvas" aria-label="会活动的顾客角色"></canvas>
+          <div class="guest-reaction" role="status" aria-live="polite"><span id="guest-expression" aria-label="客人表情">🙂</span><span id="guest-request">请先帮我洗头，动作轻一点。</span></div>
+          <div id="tool-effect" class="tool-effect" aria-hidden="true"><span class="effect-item"></span><span class="effect-particles"></span></div>
           <div class="shower-wall"><span class="tile-line"></span><span class="shower-head">🚿</span></div>
           <div class="guest-wrap" id="guest-wrap" aria-label="始终有隐私遮挡的客人轮廓">
             <div class="guest-hair"></div><div class="guest-head"></div><div class="guest-body"></div><div class="towel towel-top"></div><div class="privacy-mask">隐私遮挡</div>
@@ -52,12 +55,15 @@
         <div class="bath-message" id="message" role="status" aria-live="polite">盲人提示：先拿起洗发水。</div>
         <div class="bath-actions">
           <button type="button" class="cancel-mask" id="cancel-mask">取消打码</button>
+          <button type="button" id="retry-reward" hidden>重试保存奖励</button>
           <button type="button" class="restart" id="restart">重新选择</button>
         </div>
       </div>
     </section>
     <p class="guide">按提示依次点击洗发水、沐浴露、花洒、吹风机。取消打码不会解除隐私遮挡。</p>
   </main>
-  <script src="season3-lv3.js?v=bath1"></script>
+  <script src="lib/vendor/three.min.js"></script>
+  <script src="season3-lv3-guest.js?v=1"></script>
+  <script src="season3-lv3.js?v=bath2"></script>
 </body>
 </html>

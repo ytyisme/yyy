@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <title>第三季第9关 · 逃离地球</title>
+  <meta name="description" content="3D 逃离地球：入夜后轨道通向月亮，选择上车前往月球小吃街，或拒绝后等待离开并面对地震与岩浆。进入关卡自动加入公共场景。">
+  <link rel="stylesheet" href="season3-lv9.css?v=escape-20261120b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="岩浆跑酷">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+  <link rel="icon" type="image/png" href="app-icons/icon-192.png">
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body class="escape-overlay-open">
+  <header>
+    <a href="season3.html">← 第三季</a>
+    <div><b>第 9 关</b><span>逃离地球</span></div>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+  <div id="stage" aria-label="三维出发城市、通向月亮的轨道、列车和月球小吃街">
+    <canvas id="view"></canvas>
+    <aside id="hud" class="hud" aria-live="polite">
+      <p id="phase-text">逃离地球</p>
+      <p id="hint">入夜后，一条通向月亮的轨道会伸到你面前。</p>
+      <p id="net-text">目前是单机。剧情不受影响。</p>
+      <p id="coins-text">游戏币 200（仅本关虚拟演示）</p>
+      <p id="bag-text">背包是空的</p>
+    </aside>
+    <p id="subtitle" class="subtitle" hidden>车载广播：时间不早了，快上车吧！</p>
+    <div id="choice" class="choice" hidden>
+      <button type="button" id="accept">好</button>
+      <button type="button" id="refuse">不同意</button>
+    </div>
+    <aside id="shop-panel" class="shop-panel" hidden>
+      <p>小吃街与商店（游戏内虚拟货币，不接支付）</p>
+      <div id="shop-list"></div>
+    </aside>
+    <div id="joystick" class="joystick" aria-label="移动摇杆">
+      <div id="joystick-knob" class="joystick-knob"></div>
+    </div>
+  </div>
+  <section id="intro" class="overlay" role="dialog" aria-labelledby="intro-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">第三季第 9 关</p>
+        <h1 id="intro-title">逃离地球</h1>
+        <p>你出生在一座城市。入夜后，一条轨道会从通向月亮的那一端伸展并安置到你面前，然后有列车驶来停站。列车停稳后车门打开，车载广播说：「时间不早了，快上车吧！」请选择「好」或「不同意」。点「好」会登车，观看列车开往月球的动画，下车后来到开阔的月球城区和热闹小吃街：主步行街两侧有连续摊位和店铺，可以点摊位用游戏内虚拟币买面、烤串、包子、饮料和甜品等到背包。路人和摊主是场景角色，不算联机人数。小吃街南侧的观景广场上有一群人朝着地球的方向看，走近后你会看到地球被岩浆覆盖并突然爆炸，这不会伤害在月球上的你，小吃街仍可继续逛。悬浮车走旁边的车道，不会穿过步行街。点「不同意」后，会完整等待 10 秒，车门关上、列车驶离，随后地球震动，大片岩浆海浪扑来，进入可重试的失败画面。</p>
+        <p>电脑用 WASD 或方向键走动，拖动画面转视角。手机用左下角摇杆移动，滑动画面转视角。地球和月球使用 NASA 公开纹理，地面和建筑使用可自由使用的写实 PBR 材质，人物、列车和悬浮车按真实比例建模。这仍不是照片级真实，也没有真人照片或扫描模特。</p>
+        <p>进入关卡会自动加入本游戏服务器上的同一公共场景，不用建房间或输入房间号。只显示同一区域的其他玩家。每人的上车选择是独立的，一人拒绝不会让全场失败。联机需要能访问同一游戏服务（本机或局域网）；不能当作全球互联网联机。网络故障时仍可单机进行剧情。游戏币只在本关虚拟演示，不接支付，也不进入全游戏真实货币。</p>
+        <p id="intro-error" hidden></p>
+        <p class="build-stamp" id="build-stamp">版本 escape-20261120b</p>
+      </div>
+      <div class="card-actions">
+        <button type="button" id="start">开始逃离</button>
+        <a href="season3.html">返回选关</a>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="overlay" hidden role="dialog" aria-labelledby="result-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">未能离开</p>
+        <h2 id="result-title">地球没有保住你</h2>
+        <p id="result-body">列车驶离之后，地震和岩浆海浪袭来。这不是血腥画面。你可以再试一次，选择上车离开。</p>
+      </div>
+      <div class="card-actions">
+        <button type="button" id="again">再试一次</button>
+        <a href="season3.html">返回选关</a>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="season3-lv9.js?v=escape-20261120b"></script>
+</body>
+</html>

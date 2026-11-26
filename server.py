@@ -20,7 +20,7 @@ CONTROL_TOKEN = secrets.token_urlsafe(32)
 def private_path(path):
     parts = [part for part in unquote(urlsplit(path).path).split("/") if part]
     return any(part.startswith(".") for part in parts) or any(
-        part in ("server-control", "server.py", "community_store.py", "video_service.py", "xiaoyan_service.py", "__server-control__") for part in parts
+        part in ("server-control", "server.py", "community_store.py", "video_service.py", "xiaoyan_service.py", "escape_earth_service.py", "race_service.py", "snake_service.py", "free_city_service.py", "free_city_world.py", "free_city_life.py", "free_city_move.py", "free_city_layout.py", "free_city_layout.json", "free_city_unit.py", "free_city_temp_hub.py", "__server-control__") for part in parts
     )
 
 
@@ -68,6 +68,14 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if self.community_request():
             return
+        if self.escape_earth_request():
+            return
+        if self.race_request():
+            return
+        if self.snake_request():
+            return
+        if self.free_city_request():
+            return
         if urlsplit(self.path).path == "/__server-control__/status":
             if not self.control_authorized():
                 self.send_error(404)
@@ -105,6 +113,14 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if self.community_request():
             return
+        if self.escape_earth_request():
+            return
+        if self.race_request():
+            return
+        if self.snake_request():
+            return
+        if self.free_city_request():
+            return
         if private_path(self.path):
             self.send_error(404)
             return
@@ -121,6 +137,14 @@ class Handler(SimpleHTTPRequestHandler):
         if self.video_request():
             return
         if self.community_request():
+            return
+        if self.escape_earth_request():
+            return
+        if self.race_request():
+            return
+        if self.snake_request():
+            return
+        if self.free_city_request():
             return
         if urlsplit(self.path).path != "/__server-control__/stop" or not self.control_authorized():
             self.send_error(404)
@@ -143,6 +167,32 @@ class Handler(SimpleHTTPRequestHandler):
         if not urlsplit(self.path).path.startswith('/api/community/'):
             return False
         from community_store import handle
+        return handle(self)
+
+    def escape_earth_request(self):
+        if not urlsplit(self.path).path.startswith('/api/escape-earth'):
+            return False
+        from escape_earth_service import handle
+        return handle(self)
+
+    def race_request(self):
+        if not urlsplit(self.path).path.startswith('/api/race'):
+            return False
+        from race_service import handle
+        return handle(self)
+
+
+    def free_city_request(self):
+        path = urlsplit(self.path).path
+        if path != "/api/free-city" and not path.startswith("/api/free-city/"):
+            return False
+        from free_city_service import handle
+        return handle(self, self.command, path)
+
+    def snake_request(self):
+        if not urlsplit(self.path).path.startswith('/api/snake'):
+            return False
+        from snake_service import handle
         return handle(self)
 
     def video_request(self):

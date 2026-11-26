@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10141c">
+  <title>第三季第10关 · 赛车</title>
+  <meta name="description" content="3D 赛车：在 200 公里山地赛道上驾驶小轿车比赛。3 秒倒计时后发车，窄路和急弯需要减速。无人联机时由 NPC 补位。进入关卡自动加入公共比赛。">
+  <link rel="stylesheet" href="season3-lv10.css?v=race-20261121b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="岩浆跑酷">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+  <link rel="icon" type="image/png" href="app-icons/icon-192.png">
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body class="race-overlay-open">
+  <header>
+    <a href="season3.html">← 第三季</a>
+    <div><b>第 10 关</b><span>赛车</span></div>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+  <div id="stage" aria-label="三维赛车赛道、小轿车和比赛排名">
+    <canvas id="view"></canvas>
+    <aside id="speed-hud" class="speed-hud" aria-live="polite">0 km/h</aside>
+    <ol id="rank-hud" class="rank-hud" aria-label="比赛排名"></ol>
+    <p id="countdown" class="countdown" hidden>3</p>
+    <p id="hint" class="hint">超长下坡起步，发车后很快就有连续弯道和起伏。3 秒倒计时结束后才能发车。</p>
+    <p id="net-text" class="net-text">正在尝试自动加入公共比赛。</p>
+    <div id="controls" class="controls" hidden>
+      <div class="steer-pad" aria-label="转向">
+        <button type="button" id="steer-left">左转</button>
+        <button type="button" id="steer-right">右转</button>
+      </div>
+      <p class="control-legend">电脑：W 或 ↑ 油门，S、↓ 或空格刹车，A D 或方向键转向</p>
+      <div class="pedals" aria-label="油门和刹车">
+        <button type="button" id="pedal-brake">刹车</button>
+        <button type="button" id="pedal-throttle">油门</button>
+      </div>
+    </div>
+  </div>
+  <section id="intro" class="overlay" role="dialog" aria-labelledby="intro-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">第三季第 10 关</p>
+        <h1 id="intro-title">赛车</h1>
+        <p>你出生在一条总长 200000 米（200 公里）的山地赛道上，起步仍是整体下行的超长斜坡，但发车前后都有连续路面和山坡，发车后很快就能遇到连续弯道、缓冲平台，以及短上坡和长下坡的交替。驾驶一辆小轿车，要和身边的车手比赛。发车前会有 3、2、1 的倒计时，倒计时结束前不能移动，之后才能踩油门出发。</p>
+        <p>路面是有厚度的沥青道路，带路肩、标线和路堤，护栏是带支柱的实体。车身会随坡俯仰，轮胎贴合路面。赛道会变窄，高速很难安全通过，需要刹车减速慢慢走；也有急弯，直线冲过去容易撞护栏。撞到护栏或冲出赛道会减速并被送回路面，不会无意义卡死。整场按真实路程完赛，不会被加速缩短。</p>
+        <p>左上角显示你的实时车速，例如 35 km/h。顶部是按赛道进度排列的比赛排名，不是直线距离。</p>
+        <p>进入关卡后会自动加入同一场公共比赛，不用建房间或输入房间号。场上默认 10 辆车：只有你时由 9 辆 NPC 补位，它们会标明是 NPC，有不同驾驶习惯，也可能操作不好，可赢可输，不会冒充在线玩家。有其他真实玩家时，会按人数减少 NPC，把名额留给真人。</p>
+        <p>电脑用 W / ↑ 油门，S、↓ 或空格刹车，A D 或左右方向键转向。手机屏幕上也有左转、右转、油门和刹车按钮。画面是写实倾向的 3D，不是照片级实拍。</p>
+        <p id="intro-error" hidden></p>
+        <p class="build-stamp" id="build-stamp">版本 race-20261121b</p>
+      </div>
+      <div class="card-actions">
+        <button type="button" id="start">开始比赛</button>
+        <a href="season3.html">返回选关</a>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="overlay" hidden role="dialog" aria-labelledby="result-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">完赛</p>
+        <h2 id="result-title">到达终点</h2>
+        <p id="result-body">你已经跑完这条赛道。</p>
+      </div>
+      <div class="card-actions">
+        <button type="button" id="again">再赛一次</button>
+        <a href="season3.html">返回选关</a>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="season3-lv10.js?v=race-20261121b"></script>
+</body>
+</html>

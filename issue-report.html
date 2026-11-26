@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>上报问题</title>
+  <link rel="stylesheet" href="app.css?v=issue-20261121">
+  <script defer src="lib/issue-report-page.js?v=issue-20261121"></script>
+</head>
+<body>
+  <main class="app-home" style="max-width:640px">
+    <header class="app-header"><a class="app-logo" href="app.html">返回游戏主页</a></header>
+    <section>
+      <h1>上报问题</h1>
+      <p>如果游戏服务器启动失败，请尽量到服务器开关网站上报。这一页会尝试把问题发到控制服务；如果控制服务也连不上，只会保存在这台浏览器里，不会假装已经上报成功。</p>
+      <p id="endpoint-label"></p>
+      <div id="pending-box" hidden>
+        <p>以下内容只保存在本机，尚未送到问题中心。</p>
+        <ul id="pending-list"></ul>
+        <button type="button" id="retry-pending">重新提交未发送的问题</button>
+      </div>
+      <form id="report-form">
+        <p><label>标题<br><input id="title" name="title" maxlength="80" required></label></p>
+        <p><label>说明<br><textarea id="description" name="description" maxlength="4000" rows="5" required></textarea></label></p>
+        <p><label>错误信息（可选）<br><textarea id="error-text" maxlength="4000" rows="3"></textarea></label></p>
+        <p><label>页面或位置（可选）<br><input id="page" maxlength="200"></label></p>
+        <p><label>当时状态（可选）<br><input id="status-text" maxlength="200"></label></p>
+        <p><label><input type="checkbox" id="include-diagnostics"> 同时提交可见的最少诊断信息（页面路径、时区、窗口大小，不会上传日志或密钥）</label></p>
+        <p id="report-message" role="alert"></p>
+        <button type="submit">提交问题</button>
+      </form>
+      <h2>我的问题 <span id="unread-count" hidden></span></h2>
+      <ul id="mine-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

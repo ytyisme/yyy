@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,interact,update,progress,blocked,waypoint} from '../lib/stealth38.mjs';
+test('按次序开门开灯拿手机回床，完成进度100%',()=>{const s=initial();assert.equal(interact(s,1),false);for(const i of [0,1,2,3])assert.equal(interact(s,i),true);assert.equal(s.stage,4);update(s,.05,false,2,0);assert.equal(s.stage,4);update(s,.05,true,-1.2,0);assert.equal(s.stage,5);assert.equal(interact(s,5),true);assert.equal(s.won,true);assert.equal(progress(s),100)});
+test('清醒到100失败且不能继续',()=>{const s=initial();s.alert=99.99;update(s,.1,true,0,0);assert.equal(s.ended,true);assert.equal(s.won,false);assert.equal(interact(s,0),false)});
+test('门开启后仅能从门洞通过且箭头引导经过门口',()=>{assert.equal(blocked(0,0,false),true);assert.equal(blocked(0,0,true),false);assert.equal(blocked(0,2,true),true);assert.equal(blocked(8,0,true),true);const s=initial();interact(s,0);assert.deepEqual(waypoint(s,-2,0),{x:0,z:0});});

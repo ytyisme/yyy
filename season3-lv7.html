@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eef3f4">
+  <title>第三季第7关 · 接电线</title>
+  <meta name="description" content="3D 接电线：红黄绿三根线上分别写着黑、紫、蓝，请按文字接到相同字的接口。接错会出现卡通闪光和烟雾。">
+  <link rel="stylesheet" href="season3-lv7.css?v=wire-20261115k">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="岩浆跑酷">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+  <link rel="icon" type="image/png" href="app-icons/icon-192.png">
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body class="wire-overlay-open">
+  <header>
+    <a href="season3.html">← 第三季</a>
+    <div><b>第 7 关</b><span>接电线</span></div>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+  <div id="stage" aria-label="接电线的三维谜题：卡通箱子、三根带字的线和三个接口">
+    <canvas id="view"></canvas>
+  </div>
+  <section class="dock">
+    <div class="stats" aria-label="本局进度">
+      <span>已接对 <strong id="connect-count">0</strong>/3</span>
+      <span id="select-flag">请按住线头拖到接口</span>
+    </div>
+    <p id="status" role="status">按住线头，拖到写着相同字的接口后再松开。不要只看线的颜色。</p>
+    <div class="tools">
+      <button id="restart" type="button" data-wire-action="restart">重开</button>
+    </div>
+    <p id="build-stamp" class="build-stamp">版本 wire-20261115k</p>
+  </section>
+  <section id="intro" class="overlay" aria-labelledby="intro-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">SEASON 3 · LEVEL 7</p>
+        <h1 id="intro-title">接电线</h1>
+        <p>这是一个卡通接线谜题。箱子上挂着红、黄、绿三根线，线头上写着很大的字；对面有三个同样带字的接口。</p>
+        <p>请先看线上的字，按住线头拖到相同字的接口后再松开。只点一下或先点再点都不能接上。放到空处会弹回，不算接错。</p>
+        <p>接对的线会固定住；三根都接对就通关。接错会出现卡通闪光、火花和烟雾，然后可以重开再试。这一关没有额外奖励，也没有倒计时。</p>
+        <p id="intro-error" hidden></p>
+      </div>
+      <div class="card-actions">
+        <button id="start" type="button">开始接线</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="overlay" hidden aria-labelledby="result-title">
+    <div class="card">
+      <div class="card-body">
+        <h2 id="result-title">接对了</h2>
+        <p id="result-text">三根线都已经按上面的字接到对应接口。</p>
+      </div>
+      <div class="card-actions">
+        <button id="again" type="button">再来一局</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="fail" class="overlay fail-overlay" hidden aria-labelledby="fail-title">
+    <div class="card">
+      <div class="card-body">
+        <h2 id="fail-title">接错了</h2>
+        <p id="fail-text">线上面的字和接口上的字不一致。可以重开后再试。</p>
+      </div>
+      <div class="card-actions">
+        <button id="retry" type="button">重开再试</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="render-error" class="overlay" hidden role="alert">
+    <div class="card">
+      <div class="card-body">
+        <h2>3D 画面暂时无法启动</h2>
+        <p>请使用支持 WebGL 的浏览器，开启硬件加速后刷新。</p>
+      </div>
+      <div class="card-actions">
+        <a href="season3.html">返回选关页</a>
+      </div>
+    </div>
+  </section>
+  <div id="fail-cinema" hidden aria-hidden="true">
+    <div class="fail-fx fail-black" aria-hidden="true"></div>
+    <div class="fail-fx fail-bars" aria-hidden="true">
+      <span class="fail-bar fail-bar-yellow" data-bar="yellow"></span>
+      <span class="fail-bar fail-bar-blue" data-bar="blue-a"></span>
+      <span class="fail-bar fail-bar-blue" data-bar="blue-b"></span>
+    </div>
+    <div class="fail-fx fail-flash" aria-hidden="true"></div>
+    <div class="fail-fx fail-whitehold" aria-hidden="true"></div>
+    <div class="fail-fx fail-blue" aria-hidden="true">
+      <img src="assets/season3/wire-puzzle/fault-screen.png" alt="" width="1314" height="792" draggable="false">
+    </div>
+  </div>
+  <script type="module" src="season3-lv7.js?v=wire-20261115k"></script>
+</body>
+</html>

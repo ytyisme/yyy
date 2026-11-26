@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1611">
+  <title>第三季第11关 · 贪吃蛇对战</title>
+  <meta name="description" content="俯视平滑转向的多人贪吃蛇：满场豆子，吃豆变长，可自画皮肤。进入关卡自动加入同一场地。这是原创对战玩法，与任何商业贪吃蛇游戏无关。">
+  <link rel="stylesheet" href="season3-lv11.css?v=snake-20261125d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="岩浆跑酷">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+  <link rel="icon" type="image/png" href="app-icons/icon-192.png">
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body class="snake-overlay-open">
+  <header>
+    <a href="season3.html">← 第三季</a>
+    <div><b>第 11 关</b><span>贪吃蛇对战</span></div>
+    <div class="header-actions">
+      <span id="play-build" class="play-build">snake-20261125d</span>
+      <button type="button" id="hud-pause" hidden>暂停</button>
+    </div>
+  </header>
+  <div id="stage" aria-label="贪吃蛇对战场地、豆子和长度排行">
+    <canvas id="view"></canvas>
+    <aside id="score-hud" class="score-hud" aria-live="polite">长度 0</aside>
+    <ol id="rank-hud" class="rank-hud" aria-label="长度排行榜"></ol>
+    <p id="hint" class="hint">转向吃豆子，撞到其他蛇的身体会倒下并掉出豆子。暂停在顶部按钮，也可按 Esc 或 P。左下角是方向摇杆，不想用可以点“隐藏摇杆”。</p>
+    <p id="net-text" class="net-text">正在尝试自动加入同一场地。</p>
+    <p id="death-banner" class="death-banner" hidden>倒下了，很快会在场地中重新出现。</p>
+    <div id="stick" class="stick" hidden aria-label="方向摇杆">
+      <div class="stick-ring" aria-hidden="true"></div>
+      <div id="stick-knob" class="stick-knob" aria-hidden="true"></div>
+    </div>
+    <p id="pause-status" class="pause-status" hidden></p>
+    <div id="controls" class="controls" hidden>
+      <p class="control-legend">电脑：鼠标指向或 WASD / 方向键转向，空格加速（加速会消耗长度），顶部或 Esc / P 暂停。左下角摇杆在电脑和手机上默认都会出现。画皮肤请在开始前用画板，不会碰到摇杆。</p>
+      <button type="button" id="stick-toggle">隐藏摇杆</button>
+      <button type="button" id="pause-btn">暂停</button>
+      <button type="button" id="boost-btn">加速</button>
+    </div>
+    <section id="pause-overlay" class="overlay pause-overlay" hidden role="dialog" aria-labelledby="pause-title">
+      <div class="card">
+        <h2 id="pause-title">已暂停</h2>
+        <p id="pause-copy">游戏已暂停。</p>
+        <div class="card-actions">
+          <button type="button" id="resume-btn">继续</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="intro" class="overlay" role="dialog" aria-labelledby="intro-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">第三季第 11 关</p>
+        <h1 id="intro-title">贪吃蛇对战</h1>
+        <p>这是一场 2D 俯视、平滑转向的对战：场地里有大量豆子，吃到豆子蛇就会变长。碰到场地边缘或其他蛇的身体会倒下，并在周围掉出豆子，随后重新开始。顶部按当前长度排列名次。</p>
+        <p>进入关卡后会自动加入本游戏服务器上的同一块公共场地，不用建房间。能看到的其他蛇若来自真实玩家，会按在线人数统计；连不上服务器时会明确提示离线，此时场上的是标明“电脑蛇”的程序对手，不会冒充在线玩家。</p>
+        <p>你可以自己画蛇的皮肤：支持鼠标和触控、选色、笔刷、橡皮、清空、预览，并保存到这台设备。画好的图案会沿着整条蛇显示，联机时也会同步给其他人。皮肤有尺寸和大小限制，只保存在本机，不会被当成文件执行，也不会擅自外传到其他网站。</p>
+        <p>游戏中可以随时暂停和继续：顶部有暂停按钮，电脑也可用 Esc / P。左下角方向摇杆在电脑和手机上默认都会显示，可拖动转向（有死区，支持多点触控、松手和取消，并避开屏幕安全区），也可用“隐藏摇杆 / 显示摇杆”开关。离线暂停会冻结场地和计时，继续后从原处恢复。联机暂停只作用在你自己身上，不会让其他玩家一起停下。你的蛇会暂时离开场地：不会挡路、不会掉出豆子，也不能吃豆或刷分。长度、积分和皮肤由服务器保存，继续后会在安全位置以原来的长度出现。进度只存在当前这次连接里，掉线或服务器重启后不会保留。</p>
+        <p>这是岩浆跑酷里的原创玩法，不是“贪吃蛇大作战”或其他商业游戏的官方关卡，也不使用它们的名称标识或原版美术。</p>
+        <div id="skin-editor" class="skin-editor" aria-label="蛇皮肤画板"></div>
+        <p id="intro-error" hidden></p>
+        <p class="build-stamp" id="build-stamp">版本 snake-20261125d</p>
+      </div>
+      <div class="card-actions">
+        <button type="button" id="start">开始对战</button>
+        <a href="season3.html">返回选关</a>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="season3-lv11.js?v=snake-20261125d"></script>
+</body>
+</html>

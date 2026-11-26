@@ -1,0 +1,61 @@
+:root{color-scheme:dark;--ink:#eef3ff;--muted:#9aa6bf;--accent:#ffb15a;--go:#d9483b;--ok:#2f6feb}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;overflow:hidden;background:#10141c;color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{color:inherit}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right) + 14px) 8px max(14px,env(safe-area-inset-left) + 14px);flex:none;z-index:20;background:linear-gradient(#10141c,#10141cf0)}
+header a{border-radius:999px;background:#1c2436;color:var(--ink);padding:10px 14px;box-shadow:0 8px 18px #0008;text-decoration:none;font-weight:700;position:relative;z-index:2}
+header div{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+header b{font-size:12px;letter-spacing:.16em}
+header span{font-size:15px;font-weight:800}
+.header-spacer{width:4.5rem;flex:none}
+#stage{position:relative;flex:1;min-height:240px;overflow:hidden;z-index:0}
+#view{display:block;width:100%;height:100%;touch-action:none}
+.speed-hud{position:absolute;top:10px;left:max(10px,env(safe-area-inset-left) + 8px);z-index:6;min-width:7.5rem;padding:8px 14px;border-radius:14px;background:#101827ee;box-shadow:0 8px 18px #0006;font-size:22px;font-weight:800;letter-spacing:.02em;pointer-events:none}
+.rank-hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;margin:0;padding:8px 12px;min-width:min(260px,70vw);max-width:min(420px,86vw);max-height:42vh;overflow:auto;border-radius:14px;background:#101827ee;box-shadow:0 8px 18px #0006;list-style:none;pointer-events:none}
+.rank-hud li{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:700;line-height:1.45;color:#dce4f5}
+.rank-hud li.self{color:#ffe08a}
+.rank-hud li.npc{color:#b7c0d4;font-weight:650}
+.rank-hud .place{width:1.6rem;flex:none}
+.countdown{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:8;margin:0;font-size:min(22vw,140px);font-weight:900;color:#fff;text-shadow:0 10px 30px #000a;pointer-events:none}
+.countdown[hidden],.hint[hidden],.overlay[hidden],#intro-error[hidden],#controls[hidden]{display:none}
+.hint{position:absolute;left:50%;bottom:max(148px,env(safe-area-inset-bottom) + 132px);transform:translateX(-50%);z-index:6;margin:0;max-width:min(520px,90vw);padding:8px 12px;border-radius:12px;background:#101827cc;font-size:13px;font-weight:700;text-align:center;pointer-events:none}
+.net-text{position:absolute;left:max(10px,env(safe-area-inset-left) + 8px);right:max(10px,env(safe-area-inset-right) + 8px);bottom:max(118px,env(safe-area-inset-bottom) + 104px);z-index:6;margin:0;font-size:11px;color:var(--muted);font-weight:650;pointer-events:none;text-align:center}
+.controls{position:absolute;inset:auto 0 0 0;z-index:9;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 max(12px,env(safe-area-inset-right) + 10px) max(14px,env(safe-area-inset-bottom) + 10px) max(12px,env(safe-area-inset-left) + 10px);pointer-events:none}
+.steer-pad,.pedals{display:flex;gap:10px;pointer-events:auto}
+.steer-pad button,.pedals button{min-width:76px;min-height:76px;padding:12px;border-radius:18px;background:#ffffff24;color:#fff;font-weight:800;box-shadow:0 8px 18px #0005;touch-action:manipulation;user-select:none}
+#pedal-throttle{background:#2f6febcc;min-width:96px}
+#pedal-brake{background:#b42318cc}
+.control-legend{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);margin:0;width:min(280px,46vw);text-align:center;font-size:11px;line-height:1.4;color:#c9d3e8;font-weight:650;pointer-events:none;text-shadow:0 1px 4px #000a}
+.overlay{position:fixed;inset:0;z-index:10050;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#09111c88,#1a120aaa);overflow:hidden}
+.card{width:min(560px,100%);max-height:100%;min-height:0;overflow:hidden;background:#f7f4ee;color:#1b2436;border-radius:24px;padding:22px 20px 10px;box-shadow:0 24px 70px #0006;display:flex;flex-direction:column}
+.card-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.card h1,.card h2{margin:4px 0 8px;font-size:28px;line-height:1.2}
+.card p{margin:0 0 10px;font-size:14px;line-height:1.65;color:#4a3a2c}
+.eyebrow{letter-spacing:.14em;font-size:11px;color:#8a6a4a}
+.card-actions{flex:none;padding-top:8px;padding-bottom:8px}
+.card a{display:inline-block;font-size:13px;color:#4a3218;font-weight:700;padding:8px 4px}
+button#start,button#again{display:block;width:100%;margin:8px 0 12px;min-height:48px;padding:12px 16px;border-radius:999px;background:var(--go);color:#fff;font-weight:800;font-size:16px;box-shadow:0 8px 18px #d9483b33;touch-action:manipulation}
+#intro-error{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fde8e4;color:#8a2416;font-size:14px;line-height:1.5}
+.build-stamp{margin:8px 0 0;font-size:11px;color:#8a6a4a}
+body.race-overlay-open .controls,body.race-overlay-open .hint,body.race-overlay-open .net-text,body.race-overlay-open .speed-hud,body.race-overlay-open .rank-hud{visibility:hidden}
+@media(max-width:720px){
+  header span{font-size:14px}
+  .card h1,.card h2{font-size:24px}
+  .speed-hud{font-size:18px}
+  .control-legend{display:none}
+  .steer-pad button,.pedals button{min-width:70px;min-height:70px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  header{padding-top:calc(16px + env(safe-area-inset-top))}
+  .card h1,.card h2{font-size:22px}
+  .rank-hud{max-height:36vh}
+  .hint{bottom:max(110px,env(safe-area-inset-bottom) + 96px)}
+  .steer-pad button,.pedals button{min-width:64px;min-height:64px}
+}
+@media(display-mode:standalone),(display-mode:fullscreen){header{padding-top:calc(36px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* race-20261121b */

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>问题中心</title>
+  <meta name="theme-color" content="#101816">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/issues.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span> ISSUE CENTER</div>
+    <section id="login-panel" class="card" aria-labelledby="login-title">
+      <div class="eyebrow">管理员</div>
+      <h1 id="login-title">问题中心</h1>
+      <p class="description">输入密码后，可以查看上报的问题并回复解决方法。</p>
+      <form id="login-form">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="error" role="alert"></p>
+        <button type="submit" id="login-button">进入</button>
+      </form>
+    </section>
+    <section id="work-panel" class="card" hidden aria-labelledby="work-title">
+      <div class="eyebrow">处理队列</div>
+      <h1 id="work-title">上报的问题</h1>
+      <div class="issue-toolbar">
+        <button type="button" data-filter="" class="secondary">全部</button>
+        <button type="button" data-filter="open" class="secondary">待处理</button>
+        <button type="button" data-filter="answered" class="secondary">已回复</button>
+        <button type="button" data-filter="resolved" class="secondary">已解决</button>
+        <button type="button" id="logout-button" class="secondary">退出</button>
+      </div>
+      <p id="work-error" class="error" role="alert"></p>
+      <ul id="admin-list" class="issue-list"></ul>
+      <div id="admin-detail" class="issue-detail" hidden>
+        <button type="button" id="admin-back" class="secondary">返回列表</button>
+        <h2 id="admin-title"></h2>
+        <p id="admin-meta" class="muted"></p>
+        <p id="admin-body"></p>
+        <div id="admin-replies"></div>
+        <form id="reply-form">
+          <label for="reply-body">回复 / 解决方法</label>
+          <textarea id="reply-body" maxlength="4000" rows="4" required></textarea>
+          <button type="submit">发送回复</button>
+          <button type="button" id="resolve-button" class="secondary">标为已解决</button>
+        </form>
+      </div>
+    </section>
+    <p class="footer"><a href="/">返回服务器开关</a> · <a href="/report.html">上报问题</a></p>
+  </main>
+</body>
+</html>

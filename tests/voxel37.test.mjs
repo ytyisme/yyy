@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorld,changeBlock,solid,collides,loadWorld,worldEdits,WORLD_LIMIT} from '../lib/voxel37.mjs';
+test('世界保存方块增删并能恢复，非法或损坏存档不会越界',()=>{const world=createWorld();assert.ok(solid(world,0,-1,0));assert.equal(changeBlock(world,0,-1,0,null),true);assert.equal(changeBlock(world,0,-2,0,null),false);assert.equal(changeBlock(world,0,0,0,'brick'),true);assert.equal(changeBlock(world,0,0,0,'wood'),false);assert.equal(changeBlock(world,WORLD_LIMIT,0,0,'brick'),false);const loaded=loadWorld(JSON.stringify(worldEdits(world)));assert.equal(solid(loaded,0,-1,0),false);assert.equal(loaded.get('0,0,0'),'brick');assert.deepEqual(loadWorld('bad'),createWorld());});
+test('角色不能穿过方块和边界',()=>{const world=createWorld();assert.equal(collides(world,.5,0,4.5),false);assert.equal(collides(world,.5,-.1,4.5),true);assert.equal(collides(world,-WORLD_LIMIT,0,0),true);assert.equal(changeBlock(world,0,0,4,'brick'),true);assert.equal(collides(world,.5,0,4.5),true);});

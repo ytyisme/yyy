@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3d7b0">
+  <title>第三季第8关 · 接面条</title>
+  <meta name="description" content="3D 接面条：按订单做面并接顾客要点的橙汁、水或可乐，面和饮料一起交付。">
+  <link rel="stylesheet" href="season3-lv8.css?v=noodle-20261116a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="岩浆跑酷">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+  <link rel="icon" type="image/png" href="app-icons/icon-192.png">
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body class="noodle-overlay-open">
+  <header>
+    <a href="season3.html">← 第三季</a>
+    <div><b>第 8 关</b><span>接面条</span></div>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+  <div id="stage" aria-label="面馆厨房和柜台的三维场景：接面机、碗、锅和顾客">
+    <canvas id="view"></canvas>
+    <aside id="ticket" class="ticket" aria-live="polite">
+      <p id="order-text">先开始做面</p>
+      <p id="serve-drink-text">每位顾客都会点橙汁、水或可乐，需要一起交付。</p>
+    </aside>
+  </div>
+  <section class="dock">
+    <div class="stats" aria-label="本局进度">
+      <span id="progress-text">已交给 0 / 10 位顾客</span>
+      <span id="area-text">现在在厨房</span>
+    </div>
+    <p id="hint" role="status">点一只空碗或空杯子，它会自动放到对应出口下面。按订单做面，再接顾客要点的饮料，点满杯选中后一起交出去。</p>
+    <p id="held-text">手里是空的</p>
+    <p id="bowl-text">还没有正在做的面</p>
+    <p id="stock-text">还剩玻璃碗 5，普通碗 5，半块蛋 4，空杯 10，已做好的饮料 0，已交付杯子 0</p>
+    <p id="drink-text">饮料机：点一只空杯子，它会自动放到出液口下面，再点顾客要的饮料。还没有选中要交付的杯子。</p>
+    <div class="tools">
+      <button type="button" class="action" data-noodle-action="kitchen">去厨房</button>
+      <button type="button" class="action" data-noodle-action="counter">去柜台</button>
+      <button type="button" class="action" data-noodle-action="focus-noodles">看面台</button>
+      <button type="button" class="action" data-noodle-action="focus-drinks">看饮料台</button>
+      <button type="button" class="action" data-noodle-action="focus-all">看全厨房</button>
+      <button type="button" class="action" data-noodle-action="cut">切断/接面</button>
+      <button type="button" class="action" data-noodle-action="rework">重做当前碗</button>
+      <button type="button" class="action" data-noodle-action="dump-drink">倒掉重接</button>
+      <button id="restart" type="button" data-noodle-action="restart">重开</button>
+    </div>
+    <p id="build-stamp" class="build-stamp">版本 noodle-20261116a</p>
+  </section>
+  <section id="intro" class="overlay" aria-labelledby="intro-title">
+    <div class="card">
+      <div class="card-body">
+        <p class="eyebrow">SEASON 3 · LEVEL 8</p>
+        <h1 id="intro-title">接面条</h1>
+        <p>你是面馆厨师。厨房里有接面机、五只玻璃碗、五只普通碗、四块半蛋、辣椒汤、清汤、辣椒粉和葱花。</p>
+        <p>先点一只空碗，它会自动放到接面机出口下面。点机器会持续喷出面条，再点一次才能切断。按现在这位顾客的订单，点一下辣椒汤、清汤、辣椒粉或葱花，就会加进当前这碗，不用舀、也不用盖盖子。半块蛋仍然要拖到碗里。</p>
+        <p>每位顾客还会点一杯橙汁、水或可乐。点一只空杯子，它会自动放到出液口下面，再点顾客要的那种饮料接一杯；接满后把它拖到成品托盘，再点这只满杯把它选中。不会替你接好饮料，也不会自动帮你挑对的杯子。接错了可以点「倒掉重接」，把还没交出去的杯子倒空再用，已交出的杯子不能收回。</p>
+        <p>做好后点「去柜台」，把面对的面和已选中的那杯饮料一起交给正在取餐的顾客。面或饮料有一样不对，都不会先收走另一样。交错了碗还在你这里，可以用「重做当前碗」清掉当前这碗并收回半蛋。十位顾客都取到对的面和饮料就通关。这一关没有额外奖励，也没有倒计时。</p>
+        <p id="intro-error" hidden></p>
+      </div>
+      <div class="card-actions">
+        <button id="start" type="button">开始做面</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="overlay" hidden aria-labelledby="result-title">
+    <div class="card">
+      <div class="card-body">
+        <h2 id="result-title">十份面和饮料都交出去了</h2>
+        <p id="result-body">十位顾客都取到了要的面和饮料。</p>
+      </div>
+      <div class="card-actions">
+        <button id="again" type="button">再来一局</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="render-error" class="overlay" hidden role="alert">
+    <div class="card">
+      <div class="card-body">
+        <h2>3D 画面暂时无法启动</h2>
+        <p>请使用支持 WebGL 的浏览器，开启硬件加速后刷新。</p>
+      </div>
+      <div class="card-actions">
+        <a href="season3.html">返回选关页</a>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="season3-lv8.js?v=noodle-20261116a"></script>
+</body>
+</html>

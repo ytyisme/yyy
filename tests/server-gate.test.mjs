@@ -4,10 +4,16 @@ import { managedGameUrl, installServerGate } from '../lib/server-gate.mjs';
 
 function harness() {
   let network = async () => { throw new Error('off'); }, frameId = 0;
-  const pending = new Map(), events = new Map(), title = { textContent: '' }, link = { focus() {} };
+  const pending = new Map(), events = new Map(), title = { textContent: '' };
+  const link = { focus() {}, href: '', textContent: '打开服务器开关' };
+  const reportLink = { focus() {}, href: '', textContent: '上报问题' };
   const overlay = { style: {}, hidden: false, open: false, setAttribute() {},
-    querySelector(selector) { return selector.endsWith('-title') ? title : link; },
-    contains(target) { return target === link || target === this; },
+    querySelector(selector) {
+      if (selector.endsWith('-title')) return title;
+      if (selector.includes('report-link')) return reportLink;
+      return link;
+    },
+    contains(target) { return target === link || target === reportLink || target === this; },
     showModal() { this.open = true; }, close() { this.open = false; }, addEventListener() {} };
   const doc = { body: { append() {} }, documentElement: { dataset: {} }, hidden: false,
     createElement() { return overlay; }, querySelectorAll() { return []; }, addEventListener() {} };
@@ -19,7 +25,7 @@ function harness() {
     fetch(...args) { return network(...args); },
     addEventListener(type, callback) { events.set(type, callback); }, dispatchEvent() {} };
   const gate = installServerGate(win, doc);
-  return { win, doc, gate, overlay, link, events, title,
+  return { win, doc, gate, overlay, link, reportLink, events, title,
     network(fn) { network = fn; },
     frame() { const entries = [...pending.values()]; pending.clear(); entries.forEach(callback => callback(16)); } };
 }
@@ -52,6 +58,8 @@ test('offline startup and shutdown freeze frames; a verified restart resumes the
   h.network(async () => { throw new Error('server stopped'); });
   await h.gate.check();
   assert.equal(h.gate.online, false); assert.equal(h.title.textContent, '服务器已关闭');
+  assert.equal(h.overlay.querySelector('#game-server-report-link').textContent, '上报问题');
+  assert.ok(h.overlay.querySelector('#game-server-report-link').href.includes(':8081/report.html'));
   h.frame(); assert.equal(frames, 1);
   h.network(async () => ({ ok: true, async json() { return { gameServer: true }; } }));
   await h.gate.check(); h.frame(); assert.equal(frames, 2);

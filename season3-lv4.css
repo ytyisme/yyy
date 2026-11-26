@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#1d4454;--muted:#5d7d8c;--paper:#f3fbfe;--lava:#ef6a4a}
+:root{color-scheme:light;--ink:#1d4454;--muted:#5d7d8c;--paper:#f3fbfe;--lava:#ef6a4a;--lv4-music-left:max(12px,env(safe-area-inset-left) + 8px);--lv4-music-width:7.25rem;--lv4-music-gap:8px;--lv4-dock-left:max(14px,env(safe-area-inset-left) + 14px);--lv4-dock-right:max(14px,env(safe-area-inset-right) + 14px)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{display:flex;flex-direction:column;min-height:100dvh;overflow:hidden;background:
@@ -17,7 +17,7 @@ header b{font-size:12px;letter-spacing:.16em}
 header span{font-size:15px;font-weight:800}
 #stage{position:relative;flex:1;min-height:240px}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none;border-radius:0}
-.dock{flex:none;max-height:46dvh;overflow:auto;padding:8px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#f7fbfdcc,#fff8ef)}
+.dock{flex:none;max-height:46dvh;overflow:auto;padding:8px var(--lv4-dock-right) calc(12px + env(safe-area-inset-bottom)) var(--lv4-dock-left);background:linear-gradient(#f7fbfdcc,#fff8ef)}
 .stats{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
 .stats strong{color:var(--ink);font-size:18px}
 .tray{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0}
@@ -34,7 +34,9 @@ code{display:inline;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,mon
 code.is-long{font-size:11px}
 .note{margin:0 0 6px;font-size:12px;color:var(--muted)}
 .note.warn{color:#9a3b28}
-.tools{display:flex;flex-wrap:wrap;gap:8px}
+/* Keep 洗罐/重开 off the global 🎵 音乐 toggle (fixed bottom-left, z-index 10000). Reserve space instead of raising button z-index. */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:max(0px,calc(var(--lv4-music-left) + var(--lv4-music-width) + var(--lv4-music-gap) - var(--lv4-dock-left)))}
+#game-theme-music.theme-music{left:var(--lv4-music-left);bottom:max(12px,env(safe-area-inset-bottom) + 8px)}
 .overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:end center;padding:16px;background:linear-gradient(#d7f3f822,#12323f55);overflow:auto}
 .overlay[hidden]{display:none}
 .card{width:min(560px,100%);max-height:min(78dvh,720px);overflow:auto;background:#fffcf7;border-radius:24px;padding:22px 20px 18px;box-shadow:0 24px 70px #1d445433}

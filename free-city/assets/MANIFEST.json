@@ -1,0 +1,109 @@
+{
+  "version": "1.2.0",
+  "photoreal": false,
+  "bytesNote": "仓库里 public/assets 大约 49MB。页面按需读取这些本地文件，不从外部热链。",
+  "notBundled": [
+    {
+      "role": "vehicle",
+      "reason": "没有找到作者清楚、许可可核验的写实车辆模型。匿名批量站点上的 CC0 声明不够清楚，因此没有放进仓库。路上的车仍是程序几何。"
+    }
+  ],
+  "assets": [
+    {
+      "role": "person",
+      "files": [
+        "public/assets/people/business-male-01.glb",
+        "public/assets/people/business-female-01.glb",
+        "public/assets/people/gardener-male-01.glb",
+        "public/assets/people/delivery-male-01.glb",
+        "public/assets/people/chef-female-01.glb"
+      ],
+      "models": ["m005", "f014", "m106", "m112", "f110a"],
+      "license": "MIT",
+      "copyright": "Copyright (c) 2020 Microsoft",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "licenseFile": "public/assets/legal/rocketbox-MIT.md",
+      "packaging": "https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb",
+      "note": "网格和 Bip01 骨骼来自 Rocketbox。仓库里的 glb 是公开转换版（meshopt + WebP），没有动作片段。走路、坐下和做事是程序在骨骼上转出来的。"
+    },
+    {
+      "role": "road",
+      "files": ["public/assets/textures/asphalt_03_diff.jpg", "public/assets/textures/asphalt_03_nor.jpg", "public/assets/textures/asphalt_03_arm.jpg"],
+      "name": "asphalt_03",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/asphalt_03"
+    },
+    {
+      "role": "sidewalk",
+      "files": ["public/assets/textures/herringbone_concrete_tile_diff.jpg", "public/assets/textures/herringbone_concrete_tile_nor.jpg", "public/assets/textures/herringbone_concrete_tile_arm.jpg"],
+      "name": "herringbone_concrete_tile",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/herringbone_concrete_tile"
+    },
+    {
+      "role": "wall",
+      "files": ["public/assets/textures/brick_wall_02_diff.jpg", "public/assets/textures/brick_wall_02_nor.jpg", "public/assets/textures/brick_wall_02_arm.jpg"],
+      "name": "brick_wall_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/brick_wall_02"
+    },
+    {
+      "role": "wall",
+      "files": ["public/assets/textures/plastered_wall_05_diff.jpg", "public/assets/textures/plastered_wall_05_nor.jpg", "public/assets/textures/plastered_wall_05_arm.jpg"],
+      "name": "plastered_wall_05",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/plastered_wall_05"
+    },
+    {
+      "role": "ground",
+      "files": ["public/assets/textures/brown_mud_leaves_01_diff.jpg", "public/assets/textures/brown_mud_leaves_01_nor.jpg", "public/assets/textures/brown_mud_leaves_01_arm.jpg"],
+      "name": "brown_mud_leaves_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/brown_mud_leaves_01"
+    },
+    {
+      "role": "facade",
+      "files": ["public/assets/src/modular_urban_apartments_facade/modular_urban_apartments_facade_1k.gltf"],
+      "name": "modular_urban_apartments_facade",
+      "pieces": ["window_centered_large_02", "door_centered_small_01", "base_standard_01", "cornice_standard_standard_01"],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modular_urban_apartments_facade"
+    },
+    {
+      "role": "tree",
+      "files": ["public/assets/models/quiver-tree.glb"],
+      "name": "quiver_tree_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/quiver_tree_02",
+      "note": "由 1k glTF 简化到大约 2.4 万三角面、3.1MB。这是一棵扫描的箭袋树，不是梧桐。"
+    },
+    {
+      "role": "shrub",
+      "files": ["public/assets/src/shrub_03/shrub_03_1k.gltf"],
+      "name": "shrub_03",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/shrub_03"
+    },
+    {
+      "role": "bench",
+      "files": ["public/assets/src/painted_wooden_bench/painted_wooden_bench_1k.gltf"],
+      "name": "painted_wooden_bench",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/painted_wooden_bench"
+    },
+    {
+      "role": "lamp",
+      "files": ["public/assets/src/street_lamp_01/street_lamp_01_1k.gltf"],
+      "name": "street_lamp_01",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/street_lamp_01"
+    },
+    {
+      "role": "pot",
+      "files": ["public/assets/src/potted_plant_02/potted_plant_02_1k.gltf"],
+      "name": "potted_plant_02",
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/potted_plant_02"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe6">
+  <title>第三季第6关 · 学做汤</title>
+  <meta name="description" content="3D 学做汤：先把大葱切 5 下铲进白汤，再切胡萝卜铲进锅，从盐盒舀 3 勺盐下锅，绕锅搅拌 5 整圈后品尝。">
+  <link rel="stylesheet" href="season3-lv6.css?v=soup-20261114a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="岩浆跑酷">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="app-icons/icon-180.png">
+  <link rel="icon" type="image/png" href="app-icons/icon-192.png">
+  <link rel="stylesheet" href="pwa.css">
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <header>
+    <a href="season3.html">← 第三季</a>
+    <div><b>第 6 关</b><span>学做汤</span></div>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+  <div id="stage" aria-label="学做汤的三维厨房：砧板、菜刀、锅和盐盒">
+    <canvas id="view"></canvas>
+  </div>
+  <section class="dock">
+    <div class="stats" aria-label="本局进度">
+      <span id="progress-label">切大葱</span>
+      <strong id="progress-value">0/5</strong>
+      <span>盐 <strong id="salt-count">0</strong>/3</span>
+      <span>搅拌 <strong id="stir-count">0</strong>/5</span>
+    </div>
+    <p id="held-flag" class="held-flag" hidden></p>
+    <p id="status" role="status">先把桌上的大葱切 5 下，再把葱铲进锅里的白汤。</p>
+    <p id="action-note" class="action-note" hidden></p>
+    <div class="tools">
+      <button type="button" class="action" data-cook-action="cut" hidden>切菜</button>
+      <button type="button" class="action" data-cook-action="pick-shovel" hidden>拿起铲子</button>
+      <button type="button" class="action" data-cook-action="scoop-pile" hidden>铲起葱</button>
+      <button type="button" class="action" data-cook-action="pour-pot" hidden>倒进锅里</button>
+      <button type="button" class="action" data-cook-action="pick-salt-spoon" hidden>拿起盐勺</button>
+      <button type="button" class="action" data-cook-action="scoop-salt" hidden>从盐盒舀盐</button>
+      <button type="button" class="action" data-cook-action="pour-salt" hidden>把盐倒进锅</button>
+      <button type="button" class="action primary" data-cook-action="taste" hidden>品尝这碗汤</button>
+      <button id="restart" type="button" data-cook-action="restart">重开</button>
+    </div>
+    <p id="build-stamp" class="build-stamp">版本 soup-20261114a</p>
+  </section>
+  <section id="intro" class="overlay" aria-labelledby="intro-title">
+    <div class="card">
+      <p class="eyebrow">SEASON 3 · LEVEL 6</p>
+      <h1 id="intro-title">学做汤</h1>
+      <p>厨房桌子上有一整根大葱。点大葱或下方「切菜」，切满 5 下会自动来到锅边。</p>
+      <p>锅里盛着白色的汤，切好的葱在旁边。先拿起铲子，把葱铲起来再倒进锅里，铲子不会自己加进去。</p>
+      <p>然后会回到桌子切胡萝卜，同样切 5 下。再回到锅边时，锅里还留着刚才的葱，旁边多了一盒盐。把胡萝卜铲进锅，并从盐盒舀 3 勺盐倒进锅。点空处不算一勺，盐没倒进锅也不算。</p>
+      <p>葱、胡萝卜和 3 勺盐都下锅后，绕着锅心拖动搅拌满 5 整圈，再点「品尝这碗汤」。这一关没有额外奖励。</p>
+      <p id="intro-hint" hidden></p>
+      <p id="intro-error" hidden></p>
+      <div class="card-actions">
+        <button id="start" type="button">开始做汤</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="overlay" hidden aria-labelledby="result-title">
+    <div class="card">
+      <h2 id="result-title">汤做好了</h2>
+      <p id="result-text">你已经把大葱、胡萝卜和盐做成汤，搅拌后品尝过了。</p>
+      <div class="card-actions">
+        <button id="again" type="button">再做一碗</button>
+        <a href="season3.html">返回第三季</a>
+      </div>
+    </div>
+  </section>
+  <section id="render-error" class="overlay" hidden role="alert">
+    <div class="card">
+      <h2>3D 画面暂时无法启动</h2>
+      <p>请使用支持 WebGL 的浏览器，开启硬件加速后刷新。</p>
+      <a href="season3.html">返回选关页</a>
+    </div>
+  </section>
+  <script type="module" src="season3-lv6.js?v=soup-20261114a"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+:root{color-scheme:light;--ink:#1d2a33;--muted:#5d717c;--lava:#c4452d;--lv7-music-left:max(12px,env(safe-area-inset-left) + 8px);--lv7-music-width:7.25rem;--lv7-music-gap:8px;--lv7-dock-left:max(14px,env(safe-area-inset-left) + 14px);--lv7-dock-right:max(14px,env(safe-area-inset-right) + 14px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh;overflow:hidden;background:linear-gradient(180deg,#eef4f6,#e7ece4);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lava);outline-offset:3px}
+a{color:inherit}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) var(--lv7-dock-right) 8px var(--lv7-dock-left);flex:none;z-index:20;background:linear-gradient(#eef4f6,#eef4f6f0);-webkit-app-region:no-drag;app-region:no-drag;pointer-events:auto}
+header a,#restart{border-radius:999px;background:#fff;color:var(--ink);padding:10px 14px;box-shadow:0 1px 0 #fff,0 8px 18px #7ea8b822;-webkit-app-region:no-drag;app-region:no-drag;pointer-events:auto;position:relative;z-index:2}
+header div{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+header b{font-size:12px;letter-spacing:.16em}
+header span{font-size:15px;font-weight:800}
+.header-spacer{width:4.5rem;flex:none}
+#stage{position:relative;flex:1;min-height:240px;overflow:hidden;z-index:0;isolation:isolate}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.dock{flex:none;max-height:38dvh;overflow:auto;padding:8px var(--lv7-dock-right) calc(12px + env(safe-area-inset-bottom)) var(--lv7-dock-left);background:linear-gradient(#f7fbfccc,#f4f1ea);z-index:20;-webkit-app-region:no-drag;app-region:no-drag}
+.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.stats strong{color:var(--ink);font-size:18px}
+#status{min-height:1.4em;margin:8px 0;font-size:14px;line-height:1.5}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:max(0px,calc(var(--lv7-music-left) + var(--lv7-music-width) + var(--lv7-music-gap) - var(--lv7-dock-left)))}
+#game-theme-music.theme-music{left:var(--lv7-music-left);bottom:max(12px,env(safe-area-inset-bottom) + 8px)}
+.tools .action,.tools #restart{min-height:48px;padding:12px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 8px 18px #7ea8b822;touch-action:manipulation}
+.tools .action[hidden]{display:none}
+.tools .action[aria-pressed="true"]{background:#1f7fa8;color:#fff}
+button#start,button#again,button#retry{
+  display:block;width:100%;margin:8px 0 12px;min-height:48px;padding:12px 16px;
+  border:0;border-radius:999px;-webkit-appearance:none;appearance:none;
+  background:#c4452d;background-color:#c4452d;color:#fff;font-weight:800;font-size:16px;
+  box-shadow:0 8px 18px #c4452d33;cursor:pointer;position:relative;z-index:2;
+  pointer-events:auto;-webkit-app-region:no-drag;app-region:no-drag;touch-action:manipulation
+}
+button#start:disabled,button#again:disabled,button#retry:disabled{background:#8a6a62;color:#fff;cursor:wait}
+/* Overlay must create a stacking context above page chrome (header/dock z-index 20)
+   and the injected theme music control (z-index 10000). Raising only #start
+   cannot escape the overlay stacking context. */
+.overlay{position:fixed;inset:0;z-index:10050;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));background:linear-gradient(#d7f3f822,#12323f55);overflow:hidden;pointer-events:auto;-webkit-app-region:no-drag;app-region:no-drag}
+.overlay[hidden]{display:none}
+.fail-overlay{justify-content:flex-end;background:linear-gradient(#0000 0 42%,#12323f66 100%);pointer-events:auto}
+.fail-overlay .card{background:#fffcf7ee}
+.card{width:min(560px,100%);max-height:100%;min-height:0;overflow:hidden;background:#fffcf7;border-radius:24px;padding:22px 20px 10px;box-shadow:0 24px 70px #1d445433;display:flex;flex-direction:column;pointer-events:auto}
+.card-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.card h1,.card h2{margin:4px 0 8px;font-size:28px;line-height:1.2}
+.card p{margin:0 0 10px;font-size:14px;line-height:1.65;color:#345868}
+.eyebrow{letter-spacing:.14em;font-size:11px;color:#7b96a3}
+.card-actions{flex:none;position:relative;z-index:1;padding-top:8px;padding-bottom:8px;background:linear-gradient(#fffcf700,#fffcf7 28%);pointer-events:auto;-webkit-app-region:no-drag;app-region:no-drag}
+.card a{display:inline-block;font-size:13px;color:#1d4454;font-weight:700;padding:8px 4px}
+body:has(.overlay:not([hidden])) .dock,
+body.wire-overlay-open .dock{visibility:hidden;pointer-events:none}
+body:has(.overlay:not([hidden])) #game-theme-music,
+body.wire-overlay-open #game-theme-music{visibility:hidden;pointer-events:none}
+#intro-error{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fde8e4;color:#8a2416;font-size:14px;line-height:1.5}
+#intro-error[hidden]{display:none}
+.build-stamp{margin:8px 0 0;font-size:11px;color:#8aa0ab;letter-spacing:.04em}
+@media(max-width:720px){
+  header span{font-size:14px}
+  .card h1,.card h2{font-size:24px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .dock{max-height:42dvh}
+  header{padding-top:calc(16px + env(safe-area-inset-top))}
+  .card h1,.card h2{font-size:22px}
+  .card{padding:14px 16px 8px}
+  .card p{margin:0 0 8px;font-size:13px;line-height:1.5}
+}
+@media(display-mode:standalone),(display-mode:fullscreen){
+  header{padding-top:calc(36px + env(safe-area-inset-top))}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#fail-cinema{position:fixed;inset:0;z-index:10100;isolation:isolate;background:transparent;overflow:hidden;padding:0;border-radius:0;pointer-events:auto;-webkit-app-region:no-drag;app-region:no-drag;--fail-bar-width:1px}
+#fail-cinema[hidden]{display:none}
+#fail-cinema[data-phase="smoke"],#fail-cinema[data-phase="sparks"]{background:transparent}
+#fail-cinema[data-phase="black"],#fail-cinema[data-phase="blackout"],#fail-cinema[data-phase="flash"],#fail-cinema[data-phase="bluescreen"]{background:#000}
+#fail-cinema[data-phase="whitehold"]{background:#fff}
+#fail-cinema .fail-fx{position:absolute;inset:0;opacity:0;pointer-events:none}
+#fail-cinema[data-phase="black"] .fail-black,
+#fail-cinema[data-phase="blackout"] .fail-black{opacity:1;background:#000}
+#fail-cinema[data-phase="flash"] .fail-flash{opacity:1;background:#fff}
+#fail-cinema[data-phase="bluescreen"] .fail-blue{opacity:1}
+#fail-cinema[data-phase="whitehold"] .fail-whitehold{opacity:1;background:#fff}
+.fail-blue{display:flex;align-items:center;justify-content:center;background:#3376d1}
+.fail-blue img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#fail-cinema[data-phase="blackout"] .fail-bars{opacity:1;inset:0 auto 0 0;top:0;bottom:0;height:100%;width:max-content;display:flex;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:clamp(8px,1.1vw,16px);padding:0 0 0 clamp(10px,2vw,24px);margin:0;border-radius:0;overflow:visible;pointer-events:none}
+#fail-cinema .fail-bar{display:block;flex:0 0 var(--fail-bar-width);width:var(--fail-bar-width);max-width:var(--fail-bar-width);min-width:0;align-self:stretch;height:100%;margin:0;padding:0;opacity:0;border:0;border-radius:0;box-shadow:none;filter:none;outline:none;pointer-events:none}
+#fail-cinema[data-phase="blackout"][data-bars-blue="1"] .fail-bar-blue{opacity:1;background:#2f6dff}
+#fail-cinema[data-phase="blackout"][data-bars-yellow="1"] .fail-bar-yellow{opacity:1;background:#ffd400}
+body.wire-fail-cinema header,
+body.wire-fail-cinema .dock,
+body.wire-fail-cinema .overlay,
+body.wire-fail-cinema #game-theme-music{visibility:hidden;pointer-events:none}
